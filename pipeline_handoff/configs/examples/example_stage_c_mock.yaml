@@ -1,5 +1,5 @@
 # Stage C wiring test — mock boxes only (no GPU / no SAM3).
-# Use to verify TSV sync + assign CLI on a laptop.
+# Use to verify TSV sync + assign CLI without a GPU.
 
 participant_id: "PARTICIPANT_ID"
 recording_id: "Recording 1"

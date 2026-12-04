@@ -1,6 +1,6 @@
 # Full-recording SAM3 batch — fine object labels (approach 2).
 # Sequences use SAM3 object names (screwdriver, angle grinder, …), not Tobii AOIs.
-# VRAM on RTX 3080 Ti (12GB): resolution MUST be 1008 (SAM3 backbone size).
+# On ~12 GB GPUs: resolution MUST be 1008 (SAM3 backbone size).
 # Free headroom by: one GPU process only, lean prompts, stride 8, drop masks after boxes.
 # After batch:
 #   python -m gaze_objects.cli aggregate-sequences --output-root outputs/batch_sam3_full_fine

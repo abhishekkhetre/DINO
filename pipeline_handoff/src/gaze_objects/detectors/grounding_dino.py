@@ -1,7 +1,7 @@
 """Grounding DINO adapter (text-prompted detection).
 
 Uses IDEA-Research/GroundingDINO. Imports are lazy so CPU audit/assign stay light.
-Prompts are hypotheses — confirm object wording with your supervisor.
+Prompts are hypotheses — confirm object wording after visual review.
 """
 
 from __future__ import annotations

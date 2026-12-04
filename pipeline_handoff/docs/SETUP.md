@@ -50,8 +50,8 @@ Prompt files live under `metaSAM3/`.
 
 Create `third_party/` locally; it is gitignored for large binaries.
 
-## Workstation tips
+## GPU tips
 
-- Run heavy jobs on the GPU machine, not on login nodes of a shared cluster.  
+- Run heavy detection jobs on a CUDA-capable machine.  
 - Keep only one heavy Python/SAM3 process on a 12 GB card.  
 - After batch jobs: `aggregate-sequences` then inspect `batch_qc_summary.csv`.

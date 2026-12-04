@@ -28,5 +28,5 @@ git push -u origin main
 ## Notes
 
 - Prefer a fresh `git init` rather than copying development remotes if you want a clean history.
-- Grant successors Developer (or equivalent) access; share workstation GPU / conda notes out of band if needed.
-- Confirm licence and citation rules with the project supervisor before public mirrors.
+- Grant successors Developer (or equivalent) access.
+- Confirm licence and citation rules with the project owner before public mirrors.

@@ -7,7 +7,7 @@ from typing import Any
 
 import yaml
 
-# Provisional COCO-name heuristics for pilot only — confirm with supervisor.
+# Provisional COCO-name heuristics for pilot only — confirm after visual review.
 # These do NOT claim angle-grinder domain accuracy.
 DEFAULT_COCO_TO_STUDY = {
     "book": "Manual",

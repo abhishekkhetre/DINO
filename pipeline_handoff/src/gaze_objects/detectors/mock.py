@@ -1,4 +1,4 @@
-"""Mock detector for CPU/laptop testing of the Stage C data path."""
+"""Mock detector for CPU testing of the Stage C data path."""
 
 from __future__ import annotations
 

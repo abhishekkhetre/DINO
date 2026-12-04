@@ -1,4 +1,4 @@
-"""IDEA-Research DINO adapter (CUDA workstation).
+"""IDEA-Research DINO adapter (CUDA).
 
 Imports torch/DINO only inside methods so audit/overlay/assign stay CPU-safe.
 """
@@ -74,7 +74,7 @@ class IdeaDinoDetector:
         if self.device.startswith("cuda") and not torch.cuda.is_available():
             raise RuntimeError(
                 "idea_dino backend requires CUDA, but torch.cuda.is_available() is False. "
-                "Use the workstation dino_gpu env, or set detector.backend: mock on CPU."
+                "Use a CUDA environment with IDEA DINO installed, or set detector.backend: mock on CPU."
             )
         if not self.checkpoint.is_file():
             raise FileNotFoundError(

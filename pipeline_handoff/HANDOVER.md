@@ -46,4 +46,4 @@ Use this document when taking over or exporting the repository.
 
 ## Exporting a clean student repository
 
-Follow `GITLAB_EXPORT.md`. Export only this tree as the new repository root. Do not include development agent history, personal media, or workstation-specific secrets.
+Follow `GITLAB_EXPORT.md`. Export only this tree as the new repository root. Do not include personal media, absolute machine paths, or secrets.

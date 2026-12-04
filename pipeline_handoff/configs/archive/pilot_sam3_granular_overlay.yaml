@@ -2,7 +2,7 @@
 # No grinding disc (not in study videos). Screws on for visual check (review FPs).
 # Orphan parts (no overlapping angle grinder) are dropped after detect.
 #
-# Workstation ONLY (needs CUDA + Tobii paths):
+# Requires CUDA and local Tobii paths:
 #   conda activate sam3
 #   export PYTHONPATH=src:$PYTHONPATH
 #   export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

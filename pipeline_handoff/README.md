@@ -215,4 +215,4 @@ Batch root also writes `batch_qc_summary.csv` / JSON QC.
 
 ## Licence / ownership
 
-Internal research software for continuation by project students. Confirm licence and citation rules with the project supervisor before public redistribution.
+Internal research software. Confirm licence and citation rules with the project owner before public redistribution.

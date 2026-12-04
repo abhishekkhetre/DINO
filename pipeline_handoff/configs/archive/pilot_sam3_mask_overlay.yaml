@@ -3,7 +3,7 @@
 # Overlay covers the COMPLETE scene video (not a 30–60 s trim).
 # Output is re-encoded to H.264 for playback in normal players.
 #
-# Workstation:
+# Requires CUDA:
 #   conda activate sam3
 #   export PYTHONPATH=src:$PYTHONPATH
 #   export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count Tobii TSV/video inventory vs discoverable pairs (workstation helper)."""
+"""Count Tobii TSV/video inventory vs discoverable pairs."""
 
 from __future__ import annotations
 
