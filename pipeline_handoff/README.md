@@ -43,6 +43,31 @@ python -m gaze_objects.cli --help
 - Large `outputs/` and checkpoints  
 - Manual-learning / t-test hub (`local_ttest_manual_learning/`)  
 
+## Cross-check vs live pipeline (repo root)
+
+| Tree | Root files | Replica files | Byte-identical |
+|---|---|---|---|
+| `src/` | 24 | 24 | yes |
+| `configs/` | 16 | 16 | yes |
+| `scripts/` | 7 | 7 | yes |
+| `metaSAM3/` | 8 | 8 | yes |
+| `tests/` | 17 | 17 | yes |
+| `docs/` | 2 | 2 | yes |
+| `pyproject.toml` / `PROJECT_CONTEXT.md` / `STATUS.md` | present | present | yes |
+
+Also restored here:
+- `PIPELINE_README.md` — original root pipeline README (this `README.md` is the handoff note)
+- `.gitignore` — same as repo root
+
+### Not in-repo (expected — not missing from the replica)
+Configs still point at **workstation/HPC paths** that live outside git:
+- Tobii TSV / scene video paths under `/home/ifab-…`
+- IDEA-Research **DINO** repo + checkpoint
+- **GroundingDINO** repo + weights  
+- Runtime `outputs/` batch products  
+
+Those were never part of the Git codebase; students need them on the machine (or path edits). All **code + configs + prompts + tests** from the main pipeline tree are present in this replica.
+
 ## Status
 
-**Replica created.** Cleanup and student documentation start in follow-up turns.
+**Replica created and cross-checked complete for in-repo pipeline files.** Cleanup and student documentation start in follow-up turns.

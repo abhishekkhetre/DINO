@@ -22,3 +22,11 @@ Created for supervisor handoff preparation.
 - Git history of other feature branches  
 - `local_ttest_manual_learning/`  
 - Media, TSV, checkpoints, batch `outputs/`
+- External detector checkouts (`DINO/`, `GroundingDINO/`) — referenced by absolute paths in some configs, not stored in this git repo
+
+## Verification
+
+Compared replica to repo-root pipeline trees on `cursor/pipeline-handoff-replica-e54c`:
+- **0 missing files** under `src`, `configs`, `scripts`, `metaSAM3`, `tests`, `docs`
+- **0 content mismatches** (72 tracked code/config/test files byte-identical)
+- Handoff-only extras: `README.md` (this workspace note), `REPLICA_MANIFEST.md`, `PIPELINE_README.md` (original README copy)
