@@ -20,7 +20,7 @@ def test_fine_prompts_cover_grinder_and_drop_phantom_tools():
     assert "screwdriver" in concepts
     # AG family first — recover handheld egocentric misses before other objects.
     assert concepts.index("angle grinder") < concepts.index("screwdriver")
-    # Bare "grinder" flooded AM07; kit phantoms polluted sheets.
+    # Bare "grinder" flooded recordings; kit phantoms polluted sheets.
     assert "grinder" not in concepts
     assert "disk grinder" not in concepts
     assert "pliers" not in concepts

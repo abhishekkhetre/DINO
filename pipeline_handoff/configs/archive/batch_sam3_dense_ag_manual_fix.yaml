@@ -2,7 +2,7 @@
 # Uses instruction manual threshold 0.70. Same output_root as full corpus so
 # QC merges; delete per-id detect/assign/eval/seq before running.
 
-data_dir: "/home/ifab-agiprobotw-0001/KHETRE/Tobii_Data"
+data_dir: "data/tobii_exports"
 output_root: "outputs/batch_sam3_dense"
 
 stages:

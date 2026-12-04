@@ -1,4 +1,4 @@
-# Pilot concept prompts (AM07-aligned)
+# Pilot concept prompts (pilot-aligned)
 
 SAM 3 prefers **short noun phrases**, one concept at a time (unlike Grounding DINO’s period-separated multi-prompt string).
 

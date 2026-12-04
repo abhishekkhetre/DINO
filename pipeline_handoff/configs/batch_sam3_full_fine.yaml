@@ -5,7 +5,7 @@
 # After batch:
 #   python -m gaze_objects.cli aggregate-sequences --output-root outputs/batch_sam3_full_fine
 
-data_dir: "/home/ifab-agiprobotw-0001/KHETRE/Tobii_Data"
+data_dir: "data/tobii_exports"
 output_root: "outputs/batch_sam3_full_fine"
 
 stages:
@@ -16,10 +16,13 @@ stages:
 skip_if_done: true
 continue_on_error: true
 
-recordings:
-  - id: AM07AM07_01
-    tsv: AM07AM07_01_data_export.tsv
-    video: AM07AM07_01_scenevideo.mp4
+recordings: []
+# Leave empty to auto-discover pairs under data_dir.
+# Or list explicitly:
+# recordings:
+#   - id: REC01
+#     tsv: REC01_data_export.tsv
+#     video: REC01_scenevideo.mp4
 
 select:
   mode: all
@@ -54,7 +57,7 @@ defaults:
     min_free_vram_gib: 6.0
     score_threshold: 0.50
     score_threshold_by_concept:
-      # Reviewed best figures (AOI dense + fine AM07 evidence).
+      # Reviewed best figures (AOI dense + fine pilot evidence).
       # See docs/FINE_PARTS_AND_THRESHOLDS.md
       # Synonyms share gates via canonical label lookup in Sam3Detector.
       angle grinder: 0.12

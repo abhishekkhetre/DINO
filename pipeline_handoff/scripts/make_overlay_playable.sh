@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Convert an OpenCV mp4v overlay to playable H.264 (Windows Media Player / browsers).
 # Usage:
-#   bash scripts/make_overlay_playable.sh outputs/am07_sam3_granular_overlay/sam_gaze_overlay.mp4
+#   bash scripts/make_overlay_playable.sh outputs/pilot_sam3_granular_overlay/sam_gaze_overlay.mp4
 
 set -euo pipefail
-SRC="${1:-outputs/am07_sam3_granular_overlay/sam_gaze_overlay.mp4}"
+SRC="${1:-outputs/pilot_sam3_granular_overlay/sam_gaze_overlay.mp4}"
 DST="${2:-${SRC%.mp4}_playable.mp4}"
 
 if [[ ! -f "$SRC" ]]; then

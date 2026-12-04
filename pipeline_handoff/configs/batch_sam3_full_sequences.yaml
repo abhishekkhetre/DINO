@@ -3,7 +3,7 @@
 # stride=5 keeps GPU cost manageable for an initial full-video pass.
 # After batch: python -m gaze_objects.cli aggregate-sequences --output-root outputs/batch_sam3_full
 
-data_dir: "/home/ifab-agiprobotw-0001/KHETRE/Tobii_Data"
+data_dir: "data/tobii_exports"
 output_root: "outputs/batch_sam3_full"
 
 stages:
@@ -15,10 +15,13 @@ stages:
 skip_if_done: true
 continue_on_error: true
 
-recordings:
-  - id: AM07AM07_01
-    tsv: AM07AM07_01_data_export.tsv
-    video: AM07AM07_01_scenevideo.mp4
+recordings: []
+# Leave empty to auto-discover pairs under data_dir.
+# Or list explicitly:
+# recordings:
+#   - id: REC01
+#     tsv: REC01_data_export.tsv
+#     video: REC01_scenevideo.mp4
 
 select:
   mode: all

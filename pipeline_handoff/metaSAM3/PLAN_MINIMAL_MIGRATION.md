@@ -47,16 +47,16 @@ masks, boxes, scores = out["masks"], out["boxes"], out["scores"]
 
 **Keep as-is**
 
-- `configs/am07_recording50.yaml` sync fields  
+- `configs/archive/pilot_overlay.yaml` sync fields  
 - `gaze_objects.assign` / `evaluate` / CLI `assign` `evaluate`  
 - `label_map.py` (and Manual/`instruction` fix)  
-- AM07 pilot protocol: same 30–60 s, 60 frames, Stage D metrics  
+- pilot pilot protocol: same 30–60 s, 60 frames, Stage D metrics  
 
 **Add only**
 
 1. `src/gaze_objects/detectors/sam3_meta.py` — adapter implementing `detect_frame()` like `grounding_dino.py`  
 2. One branch in `stage_c._build_detector` for `backend: sam3`  
-3. Config `configs/am07_stage_c_sam3.yaml` (copy of grounding config; change backend + paths)  
+3. Config `configs/pilot_stage_c_sam3.yaml` (copy of grounding config; change backend + paths)  
 4. Env on workstation: conda `sam3`, HF login, weights  
 
 **Do not redo:** Grounding install, COCO IDEA-DINO path, Stage A/B.
@@ -89,11 +89,11 @@ masks, boxes, scores = out["masks"], out["boxes"], out["scores"]
 ### Phase 2 — Thin adapter (code ready; run on workstation)
 - [x] `src/gaze_objects/detectors/sam3_meta.py`  
 - [x] `backend: sam3` in `_build_detector`  
-- [x] `configs/am07_stage_c_sam3.yaml`  
+- [x] `configs/pilot_stage_c_sam3.yaml`  
 - [ ] Run: `detect` → `assign` → `evaluate`  
 - [ ] Compare `evaluation_summary.json` to Grounding
 
-**Success criterion:** same Stage D JSON schema; conditional AOI accuracy reported for SAM 3 on AM07 pilot.
+**Success criterion:** same Stage D JSON schema; conditional AOI accuracy reported for SAM 3 on pilot pilot.
 
 ### Phase 3 — Decide
 - If SAM 3 ≥ Grounding on conditional accuracy (and fewer Manual naming bugs): make `sam3` the default pilot backend; keep Grounding as baseline in STATUS.  
@@ -107,11 +107,11 @@ masks, boxes, scores = out["masks"], out["boxes"], out["scores"]
 
 ---
 
-## 5. Config sketch (future `am07_stage_c_sam3.yaml`)
+## 5. Config sketch (future `pilot_stage_c_sam3.yaml`)
 
 ```yaml
-# Same as am07_stage_c_grounding.yaml for tsv/video/clip/sync...
-output_dir: "outputs/am07_stage_c_sam3"
+# Same as pilot_stage_c_grounding.yaml for tsv/video/clip/sync...
+output_dir: "outputs/pilot_stage_c_sam3"
 
 detector:
   backend: sam3
@@ -130,7 +130,7 @@ detector:
 | | Grounding DINO (done) | SAM 3 (planned) |
 | --- | --- | --- |
 | Role | Text → boxes | Text → boxes + masks (+ track) |
-| AM07 pilot | 60 frames, Stage D done | Same protocol |
+| pilot pilot | 60 frames, Stage D done | Same protocol |
 | Integration cost | High (done) | **Low** if adapter only |
 | Env risk | Known working | New CUDA/torch pins |
 | Parts / fine classes | Prompts | Prompts + optional exemplars/masks |
@@ -153,6 +153,6 @@ detector:
 1. **You:** Request HF access to https://huggingface.co/facebook/sam3  
 2. **Workstation:** Create `sam3` conda env; install repo; login; one-image smoke test  
 3. **Code (when ready):** Add `sam3_meta.py` + config + `_build_detector` branch  
-4. **Run:** AM07 detect → assign → evaluate → side-by-side with `outputs/am07_stage_c_grounding`  
+4. **Run:** pilot detect → assign → evaluate → side-by-side with `outputs/pilot_stage_c_grounding`  
 
 Estimated engineering for Phase 2: **~1 adapter file + ~20 lines wiring + 1 YAML** — same CLI you already know.

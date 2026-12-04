@@ -28,7 +28,7 @@ ASSIGNMENT_STATUSES = (
 
 # When gaze lands on a Tools box that sits inside / near an Angle Grinder box,
 # prefer the grinder (Tobii AG AOIs are often broad work regions).
-# Do NOT nest Manual under AG — that destroyed AM07 where Manual is a real AOI.
+# Do NOT nest Manual under AG — that destroyed cases where Manual is a real AOI.
 NESTED_CHILD_TO_PARENT = {
     "Tools": "Angle Grinder",
 }

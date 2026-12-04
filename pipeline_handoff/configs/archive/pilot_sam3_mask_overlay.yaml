@@ -1,4 +1,4 @@
-# Full-recording SAM mask + gaze illustration (AM07).
+# Full-recording SAM mask + gaze illustration (pilot).
 # Pipeline: detect (keep masks) → assign (hit_test=mask) → sam_gaze_overlay.mp4
 # Overlay covers the COMPLETE scene video (not a 30–60 s trim).
 # Output is re-encoded to H.264 for playback in normal players.
@@ -7,21 +7,21 @@
 #   conda activate sam3
 #   export PYTHONPATH=src:$PYTHONPATH
 #   export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-#   python -m gaze_objects.cli sam-overlay --config configs/am07_sam3_mask_overlay.yaml
+#   python -m gaze_objects.cli sam-overlay --config configs/pilot_sam3_mask_overlay.yaml
 #
-# Output: outputs/am07_sam3_mask_overlay/sam_gaze_overlay.mp4
+# Output: outputs/pilot_sam3_mask_overlay/sam_gaze_overlay.mp4
 #
 # If an older mp4v file won't play, convert once:
-#   ffmpeg -y -i outputs/am07_sam3_mask_overlay/sam_gaze_overlay.mp4 \
+#   ffmpeg -y -i outputs/pilot_sam3_mask_overlay/sam_gaze_overlay.mp4 \
 #     -c:v libx264 -pix_fmt yuv420p -movflags +faststart \
-#     outputs/am07_sam3_mask_overlay/sam_gaze_overlay_playable.mp4
+#     outputs/pilot_sam3_mask_overlay/sam_gaze_overlay_playable.mp4
 
-participant_id: AM07AM07
-recording_id: "Recording 50"
+participant_id: "PARTICIPANT_ID"
+recording_id: "Recording 1"
 
-tsv_path: "/home/ifab-agiprobotw-0001/KHETRE/Tobii_Data/AM07AM07_01_data_export.tsv"
-video_path: "/home/ifab-agiprobotw-0001/KHETRE/Tobii_Data/AM07AM07_01_scenevideo.mp4"
-output_dir: "outputs/am07_sam3_mask_overlay"
+tsv_path: "data/REC01_data_export.tsv"
+video_path: "data/REC01_scenevideo.mp4"
+output_dir: "outputs/pilot_sam3_mask_overlay"
 
 timestamp_unit: milliseconds
 timestamp_unit_status: verified

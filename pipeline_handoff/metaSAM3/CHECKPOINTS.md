@@ -1,6 +1,6 @@
 # SAM 3 checkpoints (download)
 
-Weights are **not** in the GitHub clone. They live on Hugging Face and need access approval.
+Weights are **not** in the the project remote clone. They live on Hugging Face and need access approval.
 
 ## Steps (do once)
 

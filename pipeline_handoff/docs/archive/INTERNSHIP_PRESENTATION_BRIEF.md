@@ -2,12 +2,12 @@
 
 **Document purpose:** Feed this file to a presentation-building AI agent. It is a complete briefing of the internship work (September–October 2026): problem, pipeline, results, demos, and talking points for office colleagues.
 
-**Author / intern:** Abhishek Khetre (KIT M.Sc. CS; HiWi / internship context)  
+**Author / intern:** project intern  
 **Project:** Offline attended-object identification from Tobii Pro Lab exports + egocentric scene video  
-**Repository:** https://github.com/abhishekkhetre/DINO  
+**Repository:** <project-remote>  
 **Primary code package:** `src/gaze_objects/`  
-**Lab workstation:** Ubuntu (`ifab-ws22-09`), NVIDIA **RTX 3080 Ti 12 GB**, conda env `sam3`  
-**Pilot recording:** AM07AM07 / Recording 50 / CRC 1574 / scene video 1920×1080  
+**Lab workstation:** Ubuntu GPU workstation, NVIDIA **RTX 3080 Ti 12 GB**, conda env `sam3`  
+**Pilot recording:** PARTICIPANT / Recording 1 / CRC 1574 / scene video 1920×1080  
 
 **How an AI presentation agent should use this file**
 - Prefer **Section 1–4 and 7–9** for the main talk (problem → pipeline → results → demo → takeaways).
@@ -53,7 +53,7 @@ Build a **workflow for real-world gaze recordings** whose immediate focus is **a
 
 1. **Pipeline works end-to-end:** Tobii TSV → sync → SAM3 detect (masks) → gaze-in-mask assign → fixation sequences → corpus sheets.
 2. **Scaled result:** **290/290** full-video recordings processed with fine object labels → **18,028** attention episodes and gaze-order strings (e.g. `storage box > angle grinder > screwdriver > instruction manual`).
-3. **Current technical stance:** assignment is **mask-based** (silhouette), not loose boxes; illustration overlay exists for AM07; prompts/thresholds tuned for egocentric angle grinders.
+3. **Current technical stance:** assignment is **mask-based** (silhouette), not loose boxes; illustration overlay exists for pilot; prompts/thresholds tuned for egocentric angle grinders.
 
 ---
 
@@ -155,7 +155,7 @@ Package entry: `python -m gaze_objects.cli <command> --config <yaml>`.
 | Config | Role |
 |--------|------|
 | `configs/batch_sam3_full_fine.yaml` | **Full corpus** fine-label batch (detect → assign → sequences) |
-| `configs/am07_sam3_mask_overlay.yaml` | **AM07 demo:** full-video mask detect + assign + illustration mp4 |
+| `configs/pilot_sam3_mask_overlay.yaml` | **pilot demo:** full-video mask detect + assign + illustration mp4 |
 | `metaSAM3/prompts_fine_objects.txt` | Text concepts SAM3 is allowed to find |
 | `configs/class_definitions.yaml` | Study class / mapping definitions |
 
@@ -232,7 +232,7 @@ Thresholds = **how picky** we are before believing a detection or a gaze hit.
 
 | File | Meaning |
 |------|---------|
-| `outputs/am07_sam3_mask_overlay/sam_gaze_overlay.mp4` | Full AM07 video with colored SAM masks, gaze crosshair, green HIT when gaze on object |
+| `outputs/pilot_sam3_mask_overlay/sam_gaze_overlay.mp4` | Full pilot video with colored SAM masks, gaze crosshair, green HIT when gaze on object |
 
 **Duration columns on sequences** (for psychology sheets):
 
@@ -248,17 +248,17 @@ Use this section for 2–4 “how we got here” slides if the audience wants th
 
 ### Phase 0 — Handoff & sync proof (9–11 Sep 2026)
 - Scaffolded Python package `gaze_objects` from internship handoff.
-- Stage A audit of AM07 TSV; Stage B gaze overlay on 30–60 s clip.
+- Stage A audit of pilot TSV; Stage B gaze overlay on 30–60 s clip.
 - **User verified overlay vs Tobii playback: sync perfect** → time mapping marked verified (milliseconds, video start 0).
 
-AM07 audit snapshot: ~132k TSV rows; ~37.8k eye rows; ~37.1k in-frame gaze; 532 fixation indices; Tobii AOIs: Angle Grinder, Boxes, Manual, Tools.
+pilot audit snapshot: ~132k TSV rows; ~37.8k eye rows; ~37.1k in-frame gaze; 532 fixation indices; Tobii AOIs: Angle Grinder, Boxes, Manual, Tools.
 
 ### Phase 1 — GPU workstation (11–15 Sep)
 - Miniconda under home; CUDA stack; IDEA-Research DINO ops compiled.
-- Confirmed RTX 3080 Ti; code pushed to GitHub; Tobii corpus under `~/KHETRE/Tobii_Data`.
+- Confirmed RTX 3080 Ti; code pushed to the project remote; Tobii corpus under `data/tobii_exports`.
 
 ### Phase 2 — COCO IDEA-DINO pilot (16 Sep)
-- Same AM07 30–60 s clip, 60 frames.
+- Same pilot 30–60 s clip, 60 frames.
 - **Conditional AOI agreement: 0%** — pretrained COCO names (`hair drier`, `refrigerator`, …) ≠ study AOIs.
 - Scientific success: pipeline wiring works; detector vocabulary wrong → do not scale.
 
@@ -269,13 +269,13 @@ AM07 audit snapshot: ~132k TSV rows; ~37.8k eye rows; ~37.1k in-frame gaze; 532 
 
 ### Phase 4 — SAM3 adoption + Stage E (22–25 Sep)
 - `sam3_meta.py` adapter; bfloat16 autocast fix; prompt/threshold tuning.
-- SAM3 dense AM07: **2972 detections**, conditional AOI acc **~99.7%** (318/319).
+- SAM3 dense pilot: **2972 detections**, conditional AOI acc **~99.7%** (318/319).
 - Stage E: Tobii fixations → attended-object sequences.
 
 ### Phase 5 — 5-video batch (25–28 Sep)
 - Batch runner + QC summary; recursive Tobii pair discovery.
 - Hard case `AA05ED02_03`: AG→Tools confusion (**screwdriver** stealing AG) — fixed for AOI mode by removing screwdriver/wrench prompts and nested-parent logic; accuracy **~0.44 → ~0.91**.
-- Nested Manual→AG preference tried then **reverted** (broke AM07 where Manual is real).
+- Nested Manual→AG preference tried then **reverted** (broke pilot where Manual is real).
 
 ### Phase 6 — ~291-video AOI dense corpus (28–30 Sep)
 - Discoverable paired recordings ≈ **291** (not all ~400 files — unpaired / fehlerhaft skipped).
@@ -301,7 +301,7 @@ AM07 audit snapshot: ~132k TSV rows; ~37.8k eye rows; ~37.1k in-frame gaze; 532 
 
 ## 6. Detector evolution — numbers for a comparison slide
 
-AM07, typically 30–60 s clip, 60 frames (unless noted “dense”):
+pilot, typically 30–60 s clip, 60 frames (unless noted “dense”):
 
 | Detector | Detections | Cond. AOI agreement | Takeaway |
 |----------|----------:|--------------------:|----------|
@@ -370,7 +370,7 @@ storage box > angle grinder > screwdriver > storage box > instruction manual > s
 
 ### 7.6 Overlay / AG diagnostics (honesty slide)
 
-On one AM07 overlay run before AG recovery:
+On one pilot overlay run before AG recovery:
 
 - 8,142 detections / 1,844 frames  
 - Angle grinder: only **96** dets on **51** frames (~2.8%), mean score **0.35**, first hit ~**77 s**  
@@ -386,8 +386,8 @@ On one AM07 overlay run before AG recovery:
 
 ```bash
 conda activate sam3
-cd ~/KHETRE/DINO_KHETRE/DINO
-git checkout cursor/sam3-mask-assign-overlay-e54c   # or latest merged branch
+cd <repository-root>
+git checkout main   # or latest merged branch
 git pull
 export PYTHONPATH=src:$PYTHONPATH
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -397,9 +397,9 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 ### 8.2 One-video illustration (best live demo)
 
 ```bash
-rm -rf outputs/am07_sam3_mask_overlay
-python -m gaze_objects.cli sam-overlay --config configs/am07_sam3_mask_overlay.yaml
-# → outputs/am07_sam3_mask_overlay/sam_gaze_overlay.mp4
+rm -rf outputs/pilot_sam3_mask_overlay
+python -m gaze_objects.cli sam-overlay --config configs/pilot_sam3_mask_overlay.yaml
+# → outputs/pilot_sam3_mask_overlay/sam_gaze_overlay.mp4
 ```
 
 Shows: colored SAM masks, large gaze crosshair, **green HIT** when gaze is on a labelled object, timestamps over the **full** recording (H.264 playable).
@@ -407,9 +407,9 @@ Shows: colored SAM masks, large gaze crosshair, **green HIT** when gaze is on a 
 ### 8.3 Step-by-step for one config
 
 ```bash
-python -m gaze_objects.cli detect    --config configs/am07_sam3_mask_overlay.yaml
-python -m gaze_objects.cli assign    --config configs/am07_sam3_mask_overlay.yaml
-python -m gaze_objects.cli sequences --config configs/am07_sam3_mask_overlay.yaml
+python -m gaze_objects.cli detect    --config configs/pilot_sam3_mask_overlay.yaml
+python -m gaze_objects.cli assign    --config configs/pilot_sam3_mask_overlay.yaml
+python -m gaze_objects.cli sequences --config configs/pilot_sam3_mask_overlay.yaml
 ```
 
 ### 8.4 Full corpus batch + sheets
@@ -458,19 +458,18 @@ Aim ~12–15 slides for a 15–20 minute talk.
 
 ---
 
-## 10. GitHub trail (evidence of work)
+## 10. the project remote trail (evidence of work)
 
-Draft PRs under https://github.com/abhishekkhetre/DINO :
+Draft PRs under <project-remote> :
 
 | PR | Branch | Topic |
 |----|--------|-------|
-| #1 | `cursor/sam3-dense-stage-e-quality-e54c` | Dense SAM3 + Stage E quality gates |
-| #2 | `cursor/batch-5-sam3-dense-e54c` | Multi-video batch runner + QC |
-| #3 | `cursor/full-video-sequences-e54c` | Full-video AOI sequences + aggregate |
-| #4 | `cursor/sam3-fine-labels-full-e54c` | Fine labels full corpus (290) |
-| #5 | `cursor/sam3-mask-assign-overlay-e54c` | Gaze-in-mask + overlay + AG/FP fixes + duration stats |
+| #1 | `main` | Dense SAM3 + Stage E quality gates |
+| #2 | `main` | Multi-video batch runner + QC |
+| #3 | `main` | Full-video AOI sequences + aggregate |
+| #4 | `main` | Fine labels full corpus (290) |
+| #5 | `main` | Gaze-in-mask + overlay + AG/FP fixes + duration stats |
 
-Cloud agent workspace for this work: https://cursor.com/agents/bc-0d91caf7-3f2a-40b1-b5ce-a4e17122e54c  
 
 ---
 
@@ -506,7 +505,7 @@ Cloud agent workspace for this work: https://cursor.com/agents/bc-0d91caf7-3f2a-
 ## 13. Suggested visual assets to attach in the deck
 
 1. Pipeline flowchart (Section 4.1).  
-2. Overlay frame with masks + red gaze + green HIT (AM07).  
+2. Overlay frame with masks + red gaze + green HIT (pilot).  
 3. Optional “failure then fix” pair: t≈34 s AG missing vs post-rerun (if available).  
 4. Table of top transitions (Section 7.3).  
 5. One example `sequence_string` from `corpus_sequence_strings.csv`.  
@@ -526,9 +525,9 @@ This internship delivered a **working, documented, GPU-runnable research pipelin
 ```text
 configs/
   batch_sam3_full_fine.yaml          # corpus production
-  am07_sam3_mask_overlay.yaml        # demo overlay
+  pilot_sam3_mask_overlay.yaml        # demo overlay
   class_definitions.yaml
-  am07_stage_c*.yaml                 # historical pilots
+  pilot_stage_c*.yaml                 # historical pilots
 metaSAM3/
   prompts_fine_objects.txt           # current fine concepts
   prompts_assembly_aoi.txt           # AOI-mode concepts

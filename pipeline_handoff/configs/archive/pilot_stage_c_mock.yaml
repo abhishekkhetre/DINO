@@ -1,11 +1,11 @@
 # Stage C local path test on Windows (no CUDA) — uses mock boxes only.
 # Not for scientific detector claims.
 
-participant_id: AM07AM07
-recording_id: "Recording 50"
-tsv_path: "AM07AM07_01_data_export.tsv"
-video_path: "AM07AM07_01 scenevideo.mp4"
-output_dir: "outputs/am07_stage_c_mock"
+participant_id: "PARTICIPANT_ID"
+recording_id: "Recording 1"
+tsv_path: "data/REC01_data_export.tsv"
+video_path: "data/REC01_scenevideo.mp4"
+output_dir: "outputs/pilot_stage_c_mock"
 
 timestamp_unit: milliseconds
 timestamp_unit_status: verified

@@ -9,7 +9,7 @@ Local workspace for evaluating **SAM 3** as a drop-in replacement for **Groundin
 | `sam3/` | Official clone of [facebookresearch/sam3](https://github.com/facebookresearch/sam3) (code + examples) |
 | `PLAN_MINIMAL_MIGRATION.md` | How SAM 3 maps to our Stages A–D and the lowest-effort shift from Grounding DINO |
 | `CHECKPOINTS.md` | Hugging Face weight access / download steps (auth required) |
-| `prompts_pilot.txt` | Starting text concepts aligned with our AM07 study AOIs |
+| `prompts_pilot.txt` | Starting text concepts aligned with our pilot study AOIs |
 
 ## Why SAM 3 fits our work
 
@@ -28,7 +28,7 @@ Our Stages A/B (audit, sync) and assign/evaluate stay the same. Only the **detec
 | Clone / read docs | Done here | Sync via git / copy `metaSAM3` |
 | Install `sam3` + CUDA torch | Optional (no NVIDIA here) | **Required** |
 | Download HF checkpoints | Needs HF account + access grant | Same |
-| AM07 detect pilot | Not practical without GPU | Run here |
+| pilot detect pilot | Not practical without GPU | Run here |
 
 ## Official links
 

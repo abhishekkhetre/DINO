@@ -1,13 +1,13 @@
-# Stage C/E — AM07 SAM3 dense pilot (better sequence coverage)
+# Stage C/E — pilot SAM3 dense pilot (better sequence coverage)
 # Same clip/prompts as v2; denser frames + Stage E quality gates.
 # Expect longer GPU detect than stride-5 / 60-frame run.
 
-participant_id: AM07AM07
-recording_id: "Recording 50"
+participant_id: "PARTICIPANT_ID"
+recording_id: "Recording 1"
 
-tsv_path: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/AM07AM07_01_data_export.tsv"
-video_path: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/AM07AM07_01_scenevideo.mp4"
-output_dir: "outputs/am07_stage_c_sam3_dense"
+tsv_path: "data/REC01_data_export.tsv"
+video_path: "data/REC01_scenevideo.mp4"
+output_dir: "outputs/pilot_stage_c_sam3_dense"
 
 timestamp_unit: milliseconds
 timestamp_unit_status: verified

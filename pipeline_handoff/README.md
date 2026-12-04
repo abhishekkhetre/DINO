@@ -1,73 +1,218 @@
-# Pipeline handoff replica (working copy)
+# Gaze-objects pipeline
 
-This folder is a **full replica** of the main object-detection / gaze-objects pipeline, set aside so we can **clean and document** it for other students without mixing that work into the live research tree at the repo root.
+Offline research pipeline: **Tobii Pro Lab TSV** + **first-person scene video** → object detections → gaze-to-object assignment → attended-object sequences.
 
-## Source snapshot
+**Primary detector:** Meta **SAM3** (text-prompted detection + masks).  
+Optional backends: mock (CPU wiring tests), IDEA-Research DINO, Grounding DINO.
 
-Copied from branch base: `cursor/geometry-overlay-sample-e54c` (current main pipeline line).
+---
 
-| Path in this replica | Role |
+## What you need
+
+| Requirement | Notes |
 |---|---|
-| `src/gaze_objects/` | Python package (audit → overlay → detect/assign → sequences/batch) |
-| `configs/` | AM07 pilots + batch SAM3 / fine / mask configs |
-| `scripts/` | Batch and QC helper scripts |
-| `metaSAM3/` | Prompts + SAM3 notes |
-| `tests/` | Pytest suite |
-| `docs/` | Presentation brief + fine-parts notes |
-| `pyproject.toml` | Editable install metadata |
-| `PROJECT_CONTEXT.md` / `STATUS.md` | Project context (will be rewritten for students) |
+| Python 3.10+ | Editable install below |
+| Tobii export pair | `<id>_data_export.tsv` + matching `scenevideo.mp4` (bring your own; none are shipped) |
+| GPU + SAM3 | For real detection; mock backend works without CUDA |
+| Optional | IDEA DINO / Grounding DINO checkouts + checkpoints |
 
-Root-level `src/`, `configs/`, etc. in the repo remain the original tree. **Edit under `pipeline_handoff/`** for the student-facing cleanup.
+Place exports under `data/` (see `data/README.md`). Do not commit recordings.
 
-## How to work here
+---
 
-```powershell
-cd pipeline_handoff
+## Install
+
+```bash
+cd <this-repository>
 python -m pip install -e ".[video,dev]"
-python -m pytest -q
-python -m gaze_objects.cli --help
 ```
 
-(`pyproject.toml` still names package `gaze_objects` from `src/` inside this folder when you install from here.)
+For SAM3, follow Meta's SAM3 install in your environment, then ensure `python -c "import sam3"` works.  
+Set `PYTHONPATH=src` if you run without editable install.
 
-## Planned next steps (not done yet)
+Tests:
 
-1. Remove unused / one-off experiment paths from this replica  
-2. Student-oriented README (stages, inputs, HPC vs workstation)  
-3. Single “happy path” config + command list  
-4. Keep research-only notes clearly marked  
+```bash
+python -m pytest -q
+```
 
-## Out of scope for this replica
+---
 
-- Tobii raw TSV/video (stay on workstation/HPC)  
-- Large `outputs/` and checkpoints  
-- Manual-learning / t-test hub (`local_ttest_manual_learning/`)  
+## Pipeline stages
 
-## Cross-check vs live pipeline (repo root)
+| Stage | Command | Purpose |
+|---|---|---|
+| A | `audit` | TSV QC, prepared gaze table, reference AOI labels |
+| B | `inspect-video` / `overlay` | Video timing metadata / gaze overlay clip |
+| C | `detect` / `assign` | Detector frames → gaze-to-box/mask assignment |
+| C+ | `sam-overlay` | Combined SAM mask overlay helper |
+| D | `evaluate` | Compare assignments to Tobii AOI reference (when available) |
+| E | `sequences` | Fixation → attended-object sequences |
+| Batch | `batch` / `discover-pairs` / `aggregate-sequences` / `rebuild-qc` | Corpus runs + QC |
 
-| Tree | Root files | Replica files | Byte-identical |
-|---|---|---|---|
-| `src/` | 24 | 24 | yes |
-| `configs/` | 16 | 16 | yes |
-| `scripts/` | 7 | 7 | yes |
-| `metaSAM3/` | 8 | 8 | yes |
-| `tests/` | 17 | 17 | yes |
-| `docs/` | 2 | 2 | yes |
-| `pyproject.toml` / `PROJECT_CONTEXT.md` / `STATUS.md` | present | present | yes |
+---
 
-Also restored here:
-- `PIPELINE_README.md` — original root pipeline README (this `README.md` is the handoff note)
-- `.gitignore` — same as repo root
+## Commands (copy/paste)
 
-### Not in-repo (expected — not missing from the replica)
-Configs still point at **workstation/HPC paths** that live outside git:
-- Tobii TSV / scene video paths under `/home/ifab-…`
-- IDEA-Research **DINO** repo + checkpoint
-- **GroundingDINO** repo + weights  
-- Runtime `outputs/` batch products  
+All commands are run from the **repository root**.
 
-Those were never part of the Git codebase; students need them on the machine (or path edits). All **code + configs + prompts + tests** from the main pipeline tree are present in this replica.
+### 1) Audit a recording (Stage A)
 
-## Status
+```bash
+python -m gaze_objects.cli audit \
+  --tsv data/REC01_data_export.tsv \
+  --out outputs/audit_rec01
+```
 
-**Replica created and cross-checked complete for in-repo pipeline files.** Cleanup and student documentation start in follow-up turns.
+### 2) Inspect video timing (Stage B)
+
+```bash
+python -m gaze_objects.cli inspect-video \
+  --video data/REC01_scenevideo.mp4 \
+  --out outputs/video_rec01
+```
+
+### 3) Gaze overlay (Stage B, no detector)
+
+```bash
+python -m gaze_objects.cli overlay \
+  --config configs/examples/example_overlay.yaml
+```
+
+### 4) Wiring test without GPU (mock detector)
+
+```bash
+python -m gaze_objects.cli detect --config configs/examples/example_stage_c_mock.yaml
+python -m gaze_objects.cli assign --config configs/examples/example_stage_c_mock.yaml
+```
+
+### 5) SAM3 detect + assign (primary path)
+
+Edit paths in `configs/examples/example_stage_c_sam3.yaml`, then:
+
+```bash
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+python -m gaze_objects.cli detect --config configs/examples/example_stage_c_sam3.yaml
+python -m gaze_objects.cli assign --config configs/examples/example_stage_c_sam3.yaml
+python -m gaze_objects.cli sequences --config configs/examples/example_stage_c_sam3.yaml
+```
+
+Optional combined overlay:
+
+```bash
+python -m gaze_objects.cli sam-overlay --config configs/examples/example_stage_c_sam3.yaml
+```
+
+### 6) Evaluate vs Tobii AOI reference (Stage D)
+
+```bash
+python -m gaze_objects.cli evaluate --config configs/examples/example_stage_c_sam3.yaml
+```
+
+### 7) Discover Tobii pairs under a folder
+
+```bash
+python -m gaze_objects.cli discover-pairs --data-dir data/tobii_exports
+```
+
+### 8) Full corpus batch (SAM3)
+
+Edit `configs/examples/example_batch_sam3.yaml` (`data_dir`, thresholds), then:
+
+```bash
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+python -m gaze_objects.cli batch --config configs/examples/example_batch_sam3.yaml
+```
+
+Or use the shell helper (full fine-mask batch config):
+
+```bash
+bash scripts/run_batch_mask_csv.sh
+# monitor: tail -f outputs/batch_sam3_full_fine_mask/batch_run.log
+```
+
+When the batch finishes:
+
+```bash
+python -m gaze_objects.cli aggregate-sequences --output-root outputs/batch_sam3
+# or:
+python -m gaze_objects.cli aggregate-sequences --output-root outputs/batch_sam3_full_fine_mask
+```
+
+Rebuild QC summary after a partial re-run:
+
+```bash
+python -m gaze_objects.cli rebuild-qc --output-root outputs/batch_sam3
+```
+
+### 9) Part labels (tip / handle / body) from masks
+
+```bash
+python -m gaze_objects.cli refine-parts --config configs/archive/pilot_sam3_parts_pilot.yaml
+```
+
+### 10) Make an overlay MP4 easier to play
+
+```bash
+bash scripts/make_overlay_playable.sh outputs/<run>/sam_gaze_overlay.mp4
+```
+
+### Help
+
+```bash
+python -m gaze_objects.cli --help
+python -m gaze_objects.cli <command> --help
+```
+
+---
+
+## Config layout
+
+| Path | Role |
+|---|---|
+| `configs/examples/` | **Start here** — generic overlay, mock, SAM3 clip, batch |
+| `configs/batch_sam3_full_*.yaml` | Production-style full-corpus SAM3 presets (edit `data_dir`) |
+| `configs/class_definitions.yaml` | Label normalisation map |
+| `configs/archive/` | Older pilot YAMLs kept for reference only |
+| `metaSAM3/` | Text prompt lists for SAM3 |
+
+All example configs use placeholder paths under `data/`. Replace them with your Tobii files.
+
+---
+
+## Outputs (typical)
+
+Per recording / run directory:
+
+- `detections.csv` — detector boxes (and scores)
+- `detection_masks.npz` — masks when segmentation is enabled
+- `gaze_assignments.csv` — gaze → object labels
+- `attention_sequences.csv` — Stage E sequences
+- optional overlay videos
+
+Batch root also writes `batch_qc_summary.csv` / JSON QC.
+
+---
+
+## Documentation
+
+- [`docs/SETUP.md`](docs/SETUP.md) — environment, detectors, data layout
+- [`docs/PIPELINE.md`](docs/PIPELINE.md) — stage design
+- [`docs/CONFIG.md`](docs/CONFIG.md) — important YAML keys
+- [`docs/FINE_PARTS_AND_THRESHOLDS.md`](docs/FINE_PARTS_AND_THRESHOLDS.md) — score gates / part labels
+- [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) — project assumptions
+- [`HANDOVER.md`](HANDOVER.md) — successor checklist
+- [`GITLAB_EXPORT.md`](GITLAB_EXPORT.md) — clean remote export
+- [`STATUS.md`](STATUS.md) — open items
+
+---
+
+## Repository hygiene
+
+- Do **not** commit Tobii media, checkpoints, or large `outputs/`.
+- Keep secrets and absolute lab paths out of configs; use relative `data/` paths.
+- Prefer `configs/examples/` for new work; treat `configs/archive/` as historical.
+
+## Licence / ownership
+
+Internal research software for continuation by project students. Confirm licence and citation rules with the project supervisor before public redistribution.

@@ -184,7 +184,7 @@ def test_nested_tools_overlap_prefers_grinder():
 
 
 def test_manual_overlap_stays_ambiguous():
-    # Manual must not be forced under Angle Grinder (AM07 regression).
+    # Manual must not be forced under Angle Grinder (Manual nesting regression).
     out = assign_gaze_to_detections(
         55,
         55,

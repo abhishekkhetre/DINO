@@ -38,3 +38,11 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# Handoff: local detector checkouts and media
+third_party/
+data/**/*.tsv
+data/**/*.mp4
+data/**/*.csv
+!data/README.md
+outputs/

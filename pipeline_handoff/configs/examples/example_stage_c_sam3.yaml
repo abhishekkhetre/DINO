@@ -1,17 +1,17 @@
-# Stage C — AM07 SAM3 pilot (v2): stronger grinder prompts + lower grinder gate
-# Separate output_dir so results are not confused with the previous 512-det run.
+# Stage C — SAM3 detect + gaze assign on a short clip (primary detector path).
+# Requires CUDA + Meta SAM3 install. Set your Tobii paths below.
 
-participant_id: AM07AM07
-recording_id: "Recording 50"
+participant_id: "PARTICIPANT_ID"
+recording_id: "Recording 1"
 
-tsv_path: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/AM07AM07_01_data_export.tsv"
-video_path: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/AM07AM07_01_scenevideo.mp4"
-output_dir: "outputs/am07_stage_c_sam3_v2"
+tsv_path: "data/REC01_data_export.tsv"
+video_path: "data/REC01_scenevideo.mp4"
+output_dir: "outputs/stage_c_sam3"
 
 timestamp_unit: milliseconds
-timestamp_unit_status: verified
+timestamp_unit_status: provisional
 video_start_recording_s: 0.0
-time_mapping_status: verified
+time_mapping_status: provisional
 max_abs_residual_s: 0.05
 
 clip:
@@ -26,12 +26,13 @@ frame_selection:
 detector:
   backend: sam3
   device: cuda
-  score_threshold: 0.55
+  score_threshold: 0.50
   score_threshold_by_concept:
     angle grinder: 0.25
-    grinder: 0.25
-    electric grinder: 0.25
-    disk grinder: 0.25
+    instruction manual: 0.55
+    screwdriver: 0.45
+    wrench: 0.50
+    storage box: 0.45
   load_from_hf: true
   text_concepts_file: "metaSAM3/prompts_pilot_concepts.txt"
   class_map_file: "configs/class_definitions.yaml"

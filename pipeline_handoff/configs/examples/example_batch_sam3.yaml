@@ -1,0 +1,69 @@
+# Corpus batch — SAM3 (primary). Discovers Tobii pairs under data_dir
+# or uses the recordings list. Prefer discover mode for new datasets.
+
+data_dir: "data/tobii_exports"
+output_root: "outputs/batch_sam3"
+
+stages:
+  - detect
+  - assign
+  - sequences
+
+skip_if_done: true
+continue_on_error: true
+
+# Optional preferred list (omit or leave empty to discover all pairs):
+recordings: []
+
+select:
+  mode: all
+  # mode: first_n
+  # n: 5
+
+defaults:
+  timestamp_unit: milliseconds
+  timestamp_unit_status: provisional
+  video_start_recording_s: 0.0
+  time_mapping_status: provisional
+  max_abs_residual_s: 0.05
+  compute_hash: false
+
+  clip:
+    mode: full
+
+  frame_selection:
+    mode: unique_matched_frames
+    stride: 8
+
+  detector:
+    backend: sam3
+    device: cuda
+    label_map_mode: fine
+    resolution: 1008
+    enable_segmentation: true
+    keep_masks: true
+    min_free_vram_gib: 6.0
+    score_threshold: 0.50
+    score_threshold_by_concept:
+      angle grinder: 0.12
+      instruction manual: 0.60
+      screwdriver: 0.48
+      wrench: 0.50
+      storage box: 0.45
+    min_box_area_frac_by_concept:
+      angle grinder: 0.008
+    load_from_hf: true
+    text_concepts_file: "metaSAM3/prompts_fine_objects.txt"
+    class_map_file: "configs/class_definitions.yaml"
+
+  assignment:
+    hit_test: mask
+    score_threshold: 0.12
+    overlap_policy: ambiguous
+    require_normalized_label: false
+    prefer_nested_parent: false
+    label_map_mode: fine
+
+  sequences:
+    movement_type: Fixation
+    label_policy: assigned_majority
