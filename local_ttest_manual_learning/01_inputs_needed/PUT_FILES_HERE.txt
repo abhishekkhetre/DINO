@@ -1,16 +1,12 @@
-Put the participant-level CSVs in THIS folder.
+PUT HERE (required before any t-test):
 
-Minimum to unlock manual-share t-tests + log decay:
-  manual_share_by_participant_recording.csv
-  OR
-  corpus_attention_sequences.csv + participants_expertise.csv
+  corpus_attention_sequences.csv
+    → MUST be the 5-label fine/full batch (batch_sam3_full_fine)
+    → MUST include screwdriver / instruction manual / storage box / wrench / angle grinder
+    → MUST have episode duration column
+    → NOT the 3-label file (that one is quarantined)
 
-Also for duration / timestamp decay:
-  recording_duration_by_participant.csv
-  (or a task_duration_s column in the share file)
+Already present and OK to keep:
+  participants_expertise.csv
 
-See ../README.md for exact column names.
-
-Confirmed assumption (do not treat as anomaly):
-  Recordings 9 and 10: instruction manual was NOT provided → expect ~0 manual gaze.
-  Learning-curve fits and practice t-tests use recordings 1–8 only.
+Do NOT use sequence_string-only CSVs as a stand-in for duration shares.

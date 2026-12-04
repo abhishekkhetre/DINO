@@ -1,48 +1,46 @@
-# Where the last successful batch sheets are
+# Where the authoritative 5-label sheets are
 
-## Short answer
-
-Yes — after the workstation → HPC migration, the finished corpus sheets should be on **bwUniCluster**, not on the workstation, and **not** in this Cursor cloud agent or in GitHub.
-
-| Place | Has full `corpus_*.csv`? |
-|---|---|
-| Lab workstation | No longer the home of the data (moved away) |
-| HPC `$WS/sheets/` and `$WS/outputs/<batch>/` | **Yes — expected location** |
-| GitHub `abhishekkhetre/DINO` | **No** — only summarised tables |
-| This Cursor VM (`/workspace/...`) | **No** — same summaries only; cannot SSH to HPC from here |
+## Target batch
+`batch_sam3_full_fine` on bwUniCluster — ~290 ok recordings, **5-label** objects  
+(screwdriver, storage box, instruction manual, angle grinder, wrench, …).
 
 `WS=/pfs/work9/workspace/scratch/ka_wn6139-gaze_sam3`
 
-Most likely last **finished** corpus batch names mentioned in project docs:
-
-- `batch_sam3_full_fine` (full-video sequences; ~290 ok recordings in the presentation brief)
-- denser hand/parts rebatch was **not** finished at migration time → do **not** wait for the pending Slurm job for these t-tests
-
-The Oct 2026 Final Gaze Visual Report used tables under a path like `analysis/final_20261016` (compressed tokens / aggregates). Those sheets, if copied in the transfer, should also be under `$WS/` somewhere.
-
-## On HPC — find the newest finished sheets
+## On HPC — find the 5-label duration sheet
 
 ```bash
 ssh ka_wn6139@uc3.scc.kit.edu
 WS=/pfs/work9/workspace/scratch/ka_wn6139-gaze_sam3
 
-# newest corpus attention sheets
-find "$WS" -type f -name 'corpus_attention_sequences.csv' -printf '%T+ %p\n' 2>/dev/null | sort -r | head -20
-
-# also look for the report snapshot
-find "$WS" -type f \( -name '*Gaze*Report*.html' -o -name 'corpus_results.csv' \) -printf '%T+ %p\n' 2>/dev/null | sort -r | head -20
-
-ls -la "$WS/sheets" 2>/dev/null
-ls -la "$WS/outputs" 2>/dev/null | head
+find "$WS/outputs/batch_sam3_full_fine" "$WS/sheets" "$WS/outputs" \
+  -type f -name 'corpus_attention_sequences.csv' -printf '%T+ %p\n' 2>/dev/null | sort -r | head -30
 ```
 
-Copy the chosen sheet (plus expertise list if you have it) to your laptop, then into this agent folder:
+Verify labels before copying:
 
-`/workspace/local_ttest_manual_learning/01_inputs_needed/`
+```bash
+# must see screwdriver / instruction manual / storage box — not only 3 coarse labels
+python3 - <<'PY'
+import csv,collections
+from pathlib import Path
+p=Path("PATH/TO/corpus_attention_sequences.csv")
+# adjust column name if needed
+c=collections.Counter()
+with p.open() as f:
+    r=csv.DictReader(f)
+    key='attended_label' if 'attended_label' in (r.fieldnames or []) else 'label'
+    for row in r: c[row[key]]+=1
+print(c)
+PY
+```
 
-Minimum files for t-tests:
+Copy that file into:
 
-1. `corpus_attention_sequences.csv`  
-2. `participants_expertise.csv` (`participant_id,expertise`)  
+`local_ttest_manual_learning/01_inputs_needed/corpus_attention_sequences.csv`
 
-Optional: per-recording `task_duration_s` for the timestamp decay.
+## Not sufficient
+- `corpus_results*.csv` sequence strings (order only)  
+- Quarantined 3-label attention pack  
+- HTML group-mean CSVs alone  
+
+Until the 5-label duration sheet is uploaded: **no t-tests**.
