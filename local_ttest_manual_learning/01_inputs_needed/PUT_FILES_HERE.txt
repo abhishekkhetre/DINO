@@ -1,0 +1,12 @@
+PUT HERE (required before any t-test):
+
+  corpus_attention_sequences.csv
+    → MUST be the 5-label fine/full batch (batch_sam3_full_fine)
+    → MUST include screwdriver / instruction manual / storage box / wrench / angle grinder
+    → MUST have episode duration column
+    → NOT the 3-label file (that one is quarantined)
+
+Already present and OK to keep:
+  participants_expertise.csv
+
+Do NOT use sequence_string-only CSVs as a stand-in for duration shares.
