@@ -180,17 +180,22 @@ All example configs use placeholder paths under `data/`. Replace them with your 
 
 ---
 
-## Outputs (typical)
+## Outputs (stage-wise)
 
-Per recording / run directory:
+Full input/output catalogue: [`docs/OUTPUTS.md`](docs/OUTPUTS.md).
 
-- `detections.csv` — detector boxes (and scores)
-- `detection_masks.npz` — masks when segmentation is enabled
-- `gaze_assignments.csv` — gaze → object labels
-- `attention_sequences.csv` — Stage E sequences
-- optional overlay videos
+| Stage | Key outputs (under the run / recording folder) |
+|---|---|
+| A audit | `prepared_gaze.csv`, `reference_labels.csv`, `audit_report.json` |
+| B inspect / overlay | `video_info.json`, `gaze_overlay_clip.mp4`, `sync_diagnostics.json` |
+| C detect | `detections.csv`, `detection_masks.npz`, `detect_summary.json` |
+| C assign | `gaze_assignments.csv`, `assign_summary.json` |
+| C+ sam-overlay | `sam_gaze_overlay.mp4`, `sam_overlay_summary.json` |
+| D evaluate | `evaluation_joined.csv`, `evaluation_summary.json` |
+| E sequences | `attention_sequences.csv`, `fixation_attended_objects.csv` |
+| Batch root | `batch_qc_summary.csv`, then after aggregate: `corpus_sequence_strings.csv`, `corpus_transitions.csv` |
 
-Batch root also writes `batch_qc_summary.csv` / JSON QC.
+Shell helpers: [`scripts/README.md`](scripts/README.md).
 
 ---
 
@@ -198,8 +203,10 @@ Batch root also writes `batch_qc_summary.csv` / JSON QC.
 
 - [`docs/SETUP.md`](docs/SETUP.md) — environment, detectors, data layout
 - [`docs/PIPELINE.md`](docs/PIPELINE.md) — stage design
+- [`docs/OUTPUTS.md`](docs/OUTPUTS.md) — stage-wise inputs and output files
 - [`docs/CONFIG.md`](docs/CONFIG.md) — important YAML keys
 - [`docs/FINE_PARTS_AND_THRESHOLDS.md`](docs/FINE_PARTS_AND_THRESHOLDS.md) — score gates / part labels
+- [`scripts/README.md`](scripts/README.md) — optional batch / overlay helpers
 - [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) — project assumptions
 - [`HANDOVER.md`](HANDOVER.md) — successor checklist
 - [`GITLAB_EXPORT.md`](GITLAB_EXPORT.md) — clean remote export

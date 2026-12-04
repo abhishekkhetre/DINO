@@ -37,3 +37,9 @@ Scene video ──► inspect-video / overlay (sync check)
 2. `example_stage_c_mock.yaml` (CLI wiring).  
 3. `example_stage_c_sam3.yaml` on a short clip.  
 4. `example_batch_sam3.yaml` for the corpus.
+
+## Commands and artefacts
+
+- Copy/paste commands: top-level [`README.md`](../README.md)  
+- Exact files written per stage: [`OUTPUTS.md`](OUTPUTS.md)  
+- Optional shell helpers: [`scripts/README.md`](../scripts/README.md)

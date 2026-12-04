@@ -55,3 +55,10 @@ Create `third_party/` locally; it is gitignored for large binaries.
 - Run heavy detection jobs on a CUDA-capable machine.  
 - Keep only one heavy Python/SAM3 process on a 12 GB card.  
 - After batch jobs: `aggregate-sequences` then inspect `batch_qc_summary.csv`.
+
+## What to read next
+
+1. [`../README.md`](../README.md) — install + every CLI command  
+2. [`OUTPUTS.md`](OUTPUTS.md) — files each stage writes  
+3. [`PIPELINE.md`](PIPELINE.md) — stage design  
+4. [`../scripts/README.md`](../scripts/README.md) — optional helpers

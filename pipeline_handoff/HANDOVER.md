@@ -39,7 +39,9 @@ Use this document when taking over or exporting the repository.
 | All commands | `README.md` |
 | Environment / detectors | `docs/SETUP.md` |
 | Stage design | `docs/PIPELINE.md` |
+| Stage inputs / output files | `docs/OUTPUTS.md` |
 | YAML keys | `docs/CONFIG.md` |
+| Shell helpers | `scripts/README.md` |
 | Fresh GitLab export | `GITLAB_EXPORT.md` |
 | Current open items | `STATUS.md` |
 | Project assumptions | `PROJECT_CONTEXT.md` |
