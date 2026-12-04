@@ -1,0 +1,38 @@
+# Stage C — AM07 pilot on workstation
+participant_id: AM07AM07
+recording_id: "Recording 50"
+
+tsv_path: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/AM07AM07_01_data_export.tsv"
+video_path: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/AM07AM07_01_scenevideo.mp4"
+output_dir: "outputs/am07_stage_c_pilot"
+
+timestamp_unit: milliseconds
+timestamp_unit_status: verified
+video_start_recording_s: 0.0
+time_mapping_status: verified
+max_abs_residual_s: 0.05
+
+clip:
+  recording_start_s: 30.0
+  recording_end_s: 60.0
+
+frame_selection:
+  mode: unique_matched_frames
+  stride: 5
+  max_frames: 60
+
+detector:
+  backend: idea_dino
+  dino_repo: "/home/ifab-agiprobotw-0001/gaze_project/DINO"
+  config_file: "/home/ifab-agiprobotw-0001/gaze_project/DINO/config/DINO/DINO_4scale.py"
+  checkpoint: "/home/ifab-agiprobotw-0001/KHETRE/DINO_KHETRE/DINO/models/dino/checkpoint0011_4scale.pth"
+  device: cuda
+  score_threshold: 0.3
+  class_map_file: "configs/class_definitions.yaml"
+
+assignment:
+  score_threshold: 0.3
+  overlap_policy: ambiguous
+  require_normalized_label: false
+
+compute_hash: true
