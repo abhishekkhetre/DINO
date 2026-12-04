@@ -1,0 +1,50 @@
+# Stage C — SAM3 detect + gaze assign on a short clip (primary detector path).
+# Requires CUDA + Meta SAM3 install. Set your Tobii paths below.
+
+participant_id: "PARTICIPANT_ID"
+recording_id: "Recording 1"
+
+tsv_path: "data/REC01_data_export.tsv"
+video_path: "data/REC01_scenevideo.mp4"
+output_dir: "outputs/stage_c_sam3"
+
+timestamp_unit: milliseconds
+timestamp_unit_status: provisional
+video_start_recording_s: 0.0
+time_mapping_status: provisional
+max_abs_residual_s: 0.05
+
+clip:
+  recording_start_s: 30.0
+  recording_end_s: 60.0
+
+frame_selection:
+  mode: unique_matched_frames
+  stride: 5
+  max_frames: 60
+
+detector:
+  backend: sam3
+  device: cuda
+  score_threshold: 0.50
+  score_threshold_by_concept:
+    angle grinder: 0.25
+    instruction manual: 0.55
+    screwdriver: 0.45
+    wrench: 0.50
+    storage box: 0.45
+  load_from_hf: true
+  text_concepts_file: "metaSAM3/prompts_pilot_concepts.txt"
+  class_map_file: "configs/class_definitions.yaml"
+  resolution: 1008
+
+assignment:
+  score_threshold: 0.25
+  overlap_policy: ambiguous
+  require_normalized_label: false
+
+sequences:
+  movement_type: Fixation
+  label_policy: assigned_majority
+
+compute_hash: true

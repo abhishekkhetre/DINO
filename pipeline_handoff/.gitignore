@@ -1,0 +1,48 @@
+# Raw study data and large media
+*.tsv
+*.mp4
+*.avi
+*.mov
+*.mkv
+data/raw/
+weights/
+checkpoints/
+models/
+*.pth
+*.pt
+
+# Upstream IDEA-Research DINO clone (install separately; see README)
+/DINO/
+
+# Upstream Meta SAM 3 clone (docs stay under metaSAM3/; code is large)
+/metaSAM3/sam3/
+/metaSAM3/checkpoints/
+
+# Outputs and caches
+outputs/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Handoff: local detector checkouts and media
+third_party/
+data/**/*.tsv
+data/**/*.mp4
+data/**/*.csv
+!data/README.md
+outputs/

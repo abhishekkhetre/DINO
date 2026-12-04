@@ -1,0 +1,22 @@
+# Stage B — gaze overlay on scene video (no detector).
+# Copy this file and set tsv_path / video_path for your recording.
+
+participant_id: "PARTICIPANT_ID"
+recording_id: "Recording 1"
+
+tsv_path: "data/REC01_data_export.tsv"
+video_path: "data/REC01_scenevideo.mp4"
+output_dir: "outputs/overlay_example"
+
+timestamp_unit: milliseconds
+timestamp_unit_status: provisional
+video_start_recording_s: 0.0
+time_mapping_status: provisional
+max_abs_residual_s: 0.05
+
+compute_hash: true
+max_pts_samples: 3000
+
+clip:
+  recording_start_s: 0.0
+  recording_end_s: 60.0
