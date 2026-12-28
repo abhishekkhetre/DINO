@@ -1,0 +1,65 @@
+Manual-looking share, trials 1-8 only
+Manual available on trials 1-8. Trials 9-10 excluded.
+Unit: mean of trial-level manual shares, one value per person.
+Primary cohort: 36 people, 17 experts and 19 non-experts.
+ER05RG05 is missing trial 4; available trials 1-8 are averaged.
+BH adjustment is across the four primary tests only.
+
+==== Primary: 36 people, trials 1-8 ====
+n = 36
+Manual share: experts 5.7%, non-experts 25.6%
+Manual share: disassembly 19.3%, assembly 13.1%
+
+M1 Manual looking share on trials 1-8: experts vs non-experts
+  expert vs non_expert: 5.7% vs 25.6%
+  difference = -19.9 points
+  t = -6.018, df = 24.84, p = 2.83397e-06, BH p = 1.13359e-05
+  95% CI for the difference: -0.2673 to -0.1310
+
+M2 Manual share on trials 1-8: disassembly vs assembly, paired within person
+  Disassembly vs Assembly: 19.3% vs 13.1%
+  difference = 6.2 points
+  t = 3.260, df = 35.00, p = 0.00248238, BH p = 0.00496476
+  95% CI for the difference: 0.0233 to 0.1002
+
+M2a Manual share on trials 1-8, experts only: disassembly vs assembly
+  Disassembly vs Assembly: 6.6% vs 4.8%
+  difference = 1.7 points
+  t = 1.745, df = 16.00, p = 0.100225, BH p = 0.100225
+  95% CI for the difference: -0.0037 to 0.0386
+
+M2b Manual share on trials 1-8, non-experts only: disassembly vs assembly
+  Disassembly vs Assembly: 30.6% vs 20.5%
+  difference = 10.1 points
+  t = 3.119, df = 18.00, p = 0.00592155, BH p = 0.00789539
+  95% CI for the difference: 0.0331 to 0.1698
+
+==== Sensitivity: 35 people with all eight trials ====
+n = 35
+Manual share: experts 5.7%, non-experts 26.6%
+Manual share: disassembly 19.4%, assembly 13.5%
+
+S1 Manual looking share on trials 1-8: experts vs non-experts
+  expert vs non_expert: 5.7% vs 26.6%
+  difference = -20.9 points
+  t = -6.305, df = 23.50, p = 1.78102e-06, BH p = 7.12409e-06
+  95% CI for the difference: -0.2773 to -0.1404
+
+S2 Manual share on trials 1-8: disassembly vs assembly, paired within person
+  Disassembly vs Assembly: 19.4% vs 13.5%
+  difference = 5.9 points
+  t = 3.073, df = 34.00, p = 0.00415978, BH p = 0.00831956
+  95% CI for the difference: 0.0201 to 0.0988
+
+S2a Manual share on trials 1-8, experts only: disassembly vs assembly
+  Disassembly vs Assembly: 6.6% vs 4.8%
+  difference = 1.7 points
+  t = 1.745, df = 16.00, p = 0.100225, BH p = 0.100225
+  95% CI for the difference: -0.0037 to 0.0386
+
+S2b Manual share on trials 1-8, non-experts only: disassembly vs assembly
+  Disassembly vs Assembly: 31.5% vs 21.6%
+  difference = 9.9 points
+  t = 2.891, df = 17.00, p = 0.0101516, BH p = 0.0135354
+  95% CI for the difference: 0.0268 to 0.1715
+
