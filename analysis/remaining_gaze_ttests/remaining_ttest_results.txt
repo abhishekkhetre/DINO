@@ -1,0 +1,464 @@
+Remaining gaze t-tests
+Primary tests: 153 
+Sensitivity tests: 100 
+
+                                item value
+               recordings trials 1-8   287
+  wrench share equals 0, trials 1-10   247
+   wrench share equals 0, trials 1-8   200
+      first label manual, trials 1-8    47
+ first label screwdriver, trials 1-8     5
+     first label grinder, trials 1-8    82
+      first label wrench, trials 1-8     1
+       last label manual, trials 1-8    59
+  last label screwdriver, trials 1-8    32
+      last label grinder, trials 1-8    68
+       last label wrench, trials 1-8     4
+   manual share above 0, trials 9-10    20
+              recordings trials 9-10    71
+     people with trial 7 and trial 9    36
+    people with trial 8 and trial 10    35
+
+Primary tests with family BH p < 0.05
+ family  test_id
+     F1     GR_T
+     F1    GR_TE
+     F1    SD_TE
+     F2     CV_C
+     F2    CV_TN
+     F2     ED_T
+     F2    ED_TE
+     F2     FB_E
+     F2     FB_T
+     F2    FB_TE
+     F2    FB_TN
+     F2    GBG_T
+     F2    LB_TE
+     F2    SW_TE
+     F2     WT_T
+     F2    WT_TN
+     F3     FG_T
+     F3    FG_TE
+     F3    FG_TN
+     F3     FM_E
+   <NA>     <NA>
+     F3     LG_T
+     F3    LG_TE
+     F3     LM_T
+     F3    LM_TN
+     F4  L79_1_A
+     F4  L79_1_N
+     F4  L79_3_A
+     F4  L79_3_E
+     F4  L79_3_N
+     F4  L79_4_A
+     F4  L79_4_E
+     F4  L79_6_A
+     F4  L79_6_E
+     F4  L79_6_N
+     F4 L810_1_A
+     F4 L810_1_N
+     F4 L810_3_A
+     F4 L810_3_E
+     F4 L810_3_N
+     F4 L810_4_A
+     F4 L810_4_E
+     F4 L810_6_A
+     F4 L810_6_E
+     F5    SLB_0
+     F5    SLD_0
+     F5    SLD_G
+     F5    SLM_0
+     F5    SLW_0
+     F6   GR10_T
+     F6  GR10_TE
+     F6   SD10_T
+     F6  SD10_TE
+                                                                                   question
+                        Angle-grinder share : disassembly vs assembly, paired within person
+                                Angle-grinder share , experts only: disassembly vs assembly
+                                  Screwdriver share , experts only: disassembly vs assembly
+         Fixation label coverage  assembly-minus-disassembly change: experts vs non-experts
+                        Fixation label coverage , non-experts only: disassembly vs assembly
+             Mean labelled episode duration : disassembly vs assembly, paired within person
+                     Mean labelled episode duration , experts only: disassembly vs assembly
+             Storage box as first labelled object on this trial set: experts vs non-experts
+       Storage box as first labelled object : disassembly vs assembly, paired within person
+               Storage box as first labelled object , experts only: disassembly vs assembly
+           Storage box as first labelled object , non-experts only: disassembly vs assembly
+                   Grinder-box-grinder rate : disassembly vs assembly, paired within person
+                Storage box as last labelled object , experts only: disassembly vs assembly
+                       Switches per labelled minute , experts only: disassembly vs assembly
+         Within-tool share of label changes : disassembly vs assembly, paired within person
+             Within-tool share of label changes , non-experts only: disassembly vs assembly
+ First labelled object is the angle grinder : disassembly vs assembly, paired within person
+         First labelled object is the angle grinder , experts only: disassembly vs assembly
+     First labelled object is the angle grinder , non-experts only: disassembly vs assembly
+              First labelled object is the manual on this trial set: experts vs non-experts
+                                                                                       <NA>
+  Last labelled object is the angle grinder : disassembly vs assembly, paired within person
+          Last labelled object is the angle grinder , experts only: disassembly vs assembly
+         Last labelled object is the manual : disassembly vs assembly, paired within person
+             Last labelled object is the manual , non-experts only: disassembly vs assembly
+                                      Manual share : trial 7 vs trial 9 , all paired people
+                                            Manual share : trial 7 vs trial 9 , non-experts
+                               Angle-grinder share : trial 7 vs trial 9 , all paired people
+                                         Angle-grinder share : trial 7 vs trial 9 , experts
+                                     Angle-grinder share : trial 7 vs trial 9 , non-experts
+                                 Storage-box share : trial 7 vs trial 9 , all paired people
+                                           Storage-box share : trial 7 vs trial 9 , experts
+                                 Labelled duration : trial 7 vs trial 9 , all paired people
+                                           Labelled duration : trial 7 vs trial 9 , experts
+                                       Labelled duration : trial 7 vs trial 9 , non-experts
+                                     Manual share : trial 8 vs trial 10 , all paired people
+                                           Manual share : trial 8 vs trial 10 , non-experts
+                              Angle-grinder share : trial 8 vs trial 10 , all paired people
+                                        Angle-grinder share : trial 8 vs trial 10 , experts
+                                    Angle-grinder share : trial 8 vs trial 10 , non-experts
+                                Storage-box share : trial 8 vs trial 10 , all paired people
+                                          Storage-box share : trial 8 vs trial 10 , experts
+                                Labelled duration : trial 8 vs trial 10 , all paired people
+                                          Labelled duration : trial 8 vs trial 10 , experts
+                 Mean log-linear slope of storage-box share versus trial number, trials 1-8
+                 Mean log-linear slope of labelled duration versus trial number, trials 1-8
+               Log-linear slopes of labelled duration on trials 1-8: experts vs non-experts
+                      Mean log-linear slope of manual share versus trial number, trials 1-8
+                      Mean log-linear slope of wrench share versus trial number, trials 1-8
+                                Angle-grinder share on trials 1-10: disassembly vs assembly
+                       Angle-grinder share on trials 1-10, experts: disassembly vs assembly
+                                  Screwdriver share on trials 1-10: disassembly vs assembly
+                         Screwdriver share on trials 1-10, experts: disassembly vs assembly
+ n_x n_y        mean_x        mean_y diff_x_minus_y      p_value  p_BH_family
+  36  36  4.069487e-01  4.954964e-01  -8.854769e-02 1.710678e-03 1.796212e-02
+  17  17  3.952179e-01  5.125030e-01  -1.172851e-01 5.353429e-03 3.747400e-02
+  17  17  2.595644e-01  1.521224e-01   1.074420e-01 1.188504e-03 1.796212e-02
+  17  19  1.015006e-02 -4.434113e-02   5.449119e-02 5.337113e-04 5.969479e-03
+  19  19  2.476597e-01  2.033186e-01   4.434113e-02 1.543156e-03 7.715780e-03
+  36  36  9.301310e+02  1.053030e+03  -1.228988e+02 8.682456e-03 3.038859e-02
+  17  17  1.091649e+03  1.268514e+03  -1.768650e+02 1.697670e-02 4.570649e-02
+  17  19  6.691176e-01  4.041353e-01   2.649823e-01 7.397387e-06 1.294543e-04
+  36  36  3.611111e-01  6.990741e-01  -3.379630e-01 2.774579e-06 9.711025e-05
+  17  17  5.000000e-01  8.382353e-01  -3.382353e-01 1.465949e-03 7.715780e-03
+  19  19  2.368421e-01  5.745614e-01  -3.377193e-01 9.496549e-04 6.647584e-03
+  36  36  1.626157e+00  2.592857e+00  -9.667004e-01 9.882937e-03 3.144571e-02
+  17  17  5.882353e-01  3.823529e-01   2.058824e-01 6.822261e-04 5.969479e-03
+  17  17  9.258138e+01  7.836920e+01   1.421219e+01 4.641748e-03 2.030765e-02
+  36  36  2.049775e-01  2.652680e-01  -6.029057e-02 6.452642e-03 2.509361e-02
+  19  19  1.929969e-01  2.847246e-01  -9.172772e-02 1.221132e-02 3.561634e-02
+  36  36  4.652778e-01  1.064815e-01   3.587963e-01 3.719555e-07 1.153062e-05
+  17  17  4.264706e-01  8.823529e-02   3.382353e-01 1.142297e-03 5.901867e-03
+  19  19  5.000000e-01  1.228070e-01   3.771930e-01 1.604562e-04 1.658048e-03
+  17  19  4.411765e-02  2.697368e-01  -2.256192e-01 2.429030e-05 3.764997e-04
+  NA  NA            NA            NA             NA           NA           NA
+  36  36  1.041667e-01  3.703704e-01  -2.662037e-01 4.009896e-04 3.107669e-03
+  17  17  1.470588e-02  3.823529e-01  -3.676471e-01 7.610511e-04 4.718517e-03
+  36  36  2.708333e-01  1.388889e-01   1.319444e-01 3.179836e-03 1.408213e-02
+  19  19  3.289474e-01  1.315789e-01   1.973684e-01 3.680061e-03 1.426023e-02
+  36  36  8.465617e-02  5.343600e-03   7.931257e-02 3.157746e-05 1.623983e-04
+  19  19  1.389268e-01  4.091336e-03   1.348355e-01 2.053588e-05 1.337558e-04
+  36  36  4.435708e-01  6.601463e-01  -2.165755e-01 4.675527e-06 1.278574e-04
+  17  17  4.206806e-01  6.900144e-01  -2.693338e-01 2.307721e-04 8.307794e-04
+  19  19  4.640514e-01  6.334222e-01  -1.693708e-01 6.718457e-03 1.422732e-02
+  36  36  2.559004e-01  1.272377e-01   1.286627e-01 3.319760e-04 1.086467e-03
+  17  17  2.896159e-01  1.125482e-01   1.770677e-01 2.493197e-03 5.983674e-03
+  36  36  3.793772e+04  6.284622e+04  -2.490850e+04 1.175610e-05 1.288723e-04
+  17  17  3.831524e+04  7.358947e+04  -3.527424e+04 9.824056e-05 3.929623e-04
+  19  19  3.759995e+04  5.323384e+04  -1.563389e+04 2.402210e-02 4.551557e-02
+  35  35  7.043420e-02  4.063581e-03   6.637062e-02 7.723330e-04 1.985999e-03
+  18  18  1.057700e-01  3.288783e-03   1.024812e-01 3.087803e-03 6.947556e-03
+  35  35  4.932054e-01  7.192847e-01  -2.260793e-01 7.103189e-06 1.278574e-04
+  17  17  4.775986e-01  7.343759e-01  -2.567773e-01 1.431915e-05 1.288723e-04
+  18  18  5.079451e-01  7.050318e-01  -1.970868e-01 1.600485e-02 3.200970e-02
+  35  35  3.191277e-01  1.474867e-01   1.716410e-01 5.619966e-04 1.556298e-03
+  17  17  3.315603e-01  9.607284e-02   2.354875e-01 2.229263e-05 1.337558e-04
+  35  35  4.876289e+04  9.422654e+04  -4.546366e+04 7.988973e-05 3.595038e-04
+  17  17  5.329982e+04  1.270436e+05  -7.374376e+04 4.065763e-04 1.219729e-03
+  36  NA  1.468200e-01  0.000000e+00   1.468200e-01 4.411373e-03 1.058730e-02
+  36  NA -1.148486e-01  0.000000e+00  -1.148486e-01 9.552352e-05 3.820941e-04
+  17  19 -4.915072e-03 -2.132102e-01   2.082951e-01 5.545773e-06 3.327464e-05
+  36  NA -5.880978e-01  0.000000e+00  -5.880978e-01 5.551842e-07 6.662211e-06
+  36  NA -3.460085e-01  0.000000e+00  -3.460085e-01 2.458488e-03 7.375464e-03
+  36  36  4.575882e-01  5.369828e-01  -7.939458e-02 2.216021e-03 1.883618e-02
+  17  17  4.541772e-01  5.568776e-01  -1.027004e-01 4.947086e-03 2.102511e-02
+  36  36  1.921505e-01  1.299830e-01   6.216751e-02 4.619894e-03 2.102511e-02
+  17  17  2.450862e-01  1.540109e-01   9.107532e-02 1.562511e-03 1.883618e-02
+     p_BH_all
+ 0.0078794882
+ 0.0184936635
+ 0.0062294025
+ 0.0036874601
+ 0.0074219283
+ 0.0280794311
+ 0.0477862584
+ 0.0001606290
+ 0.0001405787
+ 0.0074219283
+ 0.0053462055
+ 0.0312959664
+ 0.0043207655
+ 0.0167987081
+ 0.0217955907
+ 0.0371224017
+ 0.0000421940
+ 0.0062010402
+ 0.0014346675
+ 0.0003076772
+           NA
+ 0.0029428382
+ 0.0045151773
+ 0.0127193459
+ 0.0143428002
+ 0.0003692133
+ 0.0003076772
+ 0.0001606290
+ 0.0019487419
+ 0.0222001187
+ 0.0026558081
+ 0.0105268335
+ 0.0002233659
+ 0.0009332854
+ 0.0652028546
+ 0.0045151773
+ 0.0126850280
+ 0.0001606290
+ 0.0002418345
+ 0.0459007020
+ 0.0037140644
+ 0.0003076772
+ 0.0008673743
+ 0.0029428382
+ 0.0167632191
+ 0.0009332854
+ 0.0001606290
+ 0.0000421940
+ 0.0105268335
+ 0.0099069190
+ 0.0174873731
+ 0.0167987081
+ 0.0074219283
+
+Primary tests with all-test BH p < 0.05
+ family  test_id
+     F1     GR_T
+     F1    GR_TE
+     F1     SD_E
+     F1     SD_T
+     F1    SD_TE
+     F2     CV_C
+     F2    CV_TN
+     F2     ED_T
+     F2    ED_TE
+     F2     FB_E
+     F2     FB_T
+     F2    FB_TE
+     F2    FB_TN
+     F2    GBG_T
+     F2    LB_TE
+     F2    SW_TE
+     F2     WT_T
+     F2    WT_TN
+     F3     FG_T
+     F3    FG_TE
+     F3    FG_TN
+     F3     FM_E
+   <NA>     <NA>
+     F3     LG_T
+     F3    LG_TE
+     F3     LM_T
+     F3    LM_TN
+     F3    LS_TE
+     F4  L79_1_A
+     F4  L79_1_N
+     F4  L79_3_A
+     F4  L79_3_E
+     F4  L79_3_N
+     F4  L79_4_A
+     F4  L79_4_E
+     F4  L79_6_A
+     F4  L79_6_E
+     F4 L810_1_A
+     F4 L810_1_N
+     F4 L810_3_A
+     F4 L810_3_E
+     F4 L810_3_N
+     F4 L810_4_A
+     F4 L810_4_E
+     F4 L810_6_A
+     F4 L810_6_E
+     F5    SLB_0
+     F5    SLD_0
+     F5    SLD_G
+     F5    SLM_0
+     F5    SLW_0
+     F6   GR10_T
+     F6  GR10_TE
+     F6   SD10_T
+     F6  SD10_TE
+                                                                                   question
+                        Angle-grinder share : disassembly vs assembly, paired within person
+                                Angle-grinder share , experts only: disassembly vs assembly
+                                Screwdriver share on this trial set: experts vs non-experts
+                          Screwdriver share : disassembly vs assembly, paired within person
+                                  Screwdriver share , experts only: disassembly vs assembly
+         Fixation label coverage  assembly-minus-disassembly change: experts vs non-experts
+                        Fixation label coverage , non-experts only: disassembly vs assembly
+             Mean labelled episode duration : disassembly vs assembly, paired within person
+                     Mean labelled episode duration , experts only: disassembly vs assembly
+             Storage box as first labelled object on this trial set: experts vs non-experts
+       Storage box as first labelled object : disassembly vs assembly, paired within person
+               Storage box as first labelled object , experts only: disassembly vs assembly
+           Storage box as first labelled object , non-experts only: disassembly vs assembly
+                   Grinder-box-grinder rate : disassembly vs assembly, paired within person
+                Storage box as last labelled object , experts only: disassembly vs assembly
+                       Switches per labelled minute , experts only: disassembly vs assembly
+         Within-tool share of label changes : disassembly vs assembly, paired within person
+             Within-tool share of label changes , non-experts only: disassembly vs assembly
+ First labelled object is the angle grinder : disassembly vs assembly, paired within person
+         First labelled object is the angle grinder , experts only: disassembly vs assembly
+     First labelled object is the angle grinder , non-experts only: disassembly vs assembly
+              First labelled object is the manual on this trial set: experts vs non-experts
+                                                                                       <NA>
+  Last labelled object is the angle grinder : disassembly vs assembly, paired within person
+          Last labelled object is the angle grinder , experts only: disassembly vs assembly
+         Last labelled object is the manual : disassembly vs assembly, paired within person
+             Last labelled object is the manual , non-experts only: disassembly vs assembly
+            Last labelled object is the screwdriver , experts only: disassembly vs assembly
+                                      Manual share : trial 7 vs trial 9 , all paired people
+                                            Manual share : trial 7 vs trial 9 , non-experts
+                               Angle-grinder share : trial 7 vs trial 9 , all paired people
+                                         Angle-grinder share : trial 7 vs trial 9 , experts
+                                     Angle-grinder share : trial 7 vs trial 9 , non-experts
+                                 Storage-box share : trial 7 vs trial 9 , all paired people
+                                           Storage-box share : trial 7 vs trial 9 , experts
+                                 Labelled duration : trial 7 vs trial 9 , all paired people
+                                           Labelled duration : trial 7 vs trial 9 , experts
+                                     Manual share : trial 8 vs trial 10 , all paired people
+                                           Manual share : trial 8 vs trial 10 , non-experts
+                              Angle-grinder share : trial 8 vs trial 10 , all paired people
+                                        Angle-grinder share : trial 8 vs trial 10 , experts
+                                    Angle-grinder share : trial 8 vs trial 10 , non-experts
+                                Storage-box share : trial 8 vs trial 10 , all paired people
+                                          Storage-box share : trial 8 vs trial 10 , experts
+                                Labelled duration : trial 8 vs trial 10 , all paired people
+                                          Labelled duration : trial 8 vs trial 10 , experts
+                 Mean log-linear slope of storage-box share versus trial number, trials 1-8
+                 Mean log-linear slope of labelled duration versus trial number, trials 1-8
+               Log-linear slopes of labelled duration on trials 1-8: experts vs non-experts
+                      Mean log-linear slope of manual share versus trial number, trials 1-8
+                      Mean log-linear slope of wrench share versus trial number, trials 1-8
+                                Angle-grinder share on trials 1-10: disassembly vs assembly
+                       Angle-grinder share on trials 1-10, experts: disassembly vs assembly
+                                  Screwdriver share on trials 1-10: disassembly vs assembly
+                         Screwdriver share on trials 1-10, experts: disassembly vs assembly
+        mean_x        mean_y diff_x_minus_y      p_value  p_BH_family
+  4.069487e-01  4.954964e-01  -8.854769e-02 1.710678e-03 1.796212e-02
+  3.952179e-01  5.125030e-01  -1.172851e-01 5.353429e-03 3.747400e-02
+  2.058434e-01  1.189163e-01   8.692709e-02 1.464294e-02 6.150034e-02
+  1.897599e-01  1.298777e-01   5.988228e-02 1.219447e-02 6.150034e-02
+  2.595644e-01  1.521224e-01   1.074420e-01 1.188504e-03 1.796212e-02
+  1.015006e-02 -4.434113e-02   5.449119e-02 5.337113e-04 5.969479e-03
+  2.476597e-01  2.033186e-01   4.434113e-02 1.543156e-03 7.715780e-03
+  9.301310e+02  1.053030e+03  -1.228988e+02 8.682456e-03 3.038859e-02
+  1.091649e+03  1.268514e+03  -1.768650e+02 1.697670e-02 4.570649e-02
+  6.691176e-01  4.041353e-01   2.649823e-01 7.397387e-06 1.294543e-04
+  3.611111e-01  6.990741e-01  -3.379630e-01 2.774579e-06 9.711025e-05
+  5.000000e-01  8.382353e-01  -3.382353e-01 1.465949e-03 7.715780e-03
+  2.368421e-01  5.745614e-01  -3.377193e-01 9.496549e-04 6.647584e-03
+  1.626157e+00  2.592857e+00  -9.667004e-01 9.882937e-03 3.144571e-02
+  5.882353e-01  3.823529e-01   2.058824e-01 6.822261e-04 5.969479e-03
+  9.258138e+01  7.836920e+01   1.421219e+01 4.641748e-03 2.030765e-02
+  2.049775e-01  2.652680e-01  -6.029057e-02 6.452642e-03 2.509361e-02
+  1.929969e-01  2.847246e-01  -9.172772e-02 1.221132e-02 3.561634e-02
+  4.652778e-01  1.064815e-01   3.587963e-01 3.719555e-07 1.153062e-05
+  4.264706e-01  8.823529e-02   3.382353e-01 1.142297e-03 5.901867e-03
+  5.000000e-01  1.228070e-01   3.771930e-01 1.604562e-04 1.658048e-03
+  4.411765e-02  2.697368e-01  -2.256192e-01 2.429030e-05 3.764997e-04
+            NA            NA             NA           NA           NA
+  1.041667e-01  3.703704e-01  -2.662037e-01 4.009896e-04 3.107669e-03
+  1.470588e-02  3.823529e-01  -3.676471e-01 7.610511e-04 4.718517e-03
+  2.708333e-01  1.388889e-01   1.319444e-01 3.179836e-03 1.408213e-02
+  3.289474e-01  1.315789e-01   1.973684e-01 3.680061e-03 1.426023e-02
+  1.911765e-01  5.882353e-02   1.323529e-01 1.485686e-02 5.117364e-02
+  8.465617e-02  5.343600e-03   7.931257e-02 3.157746e-05 1.623983e-04
+  1.389268e-01  4.091336e-03   1.348355e-01 2.053588e-05 1.337558e-04
+  4.435708e-01  6.601463e-01  -2.165755e-01 4.675527e-06 1.278574e-04
+  4.206806e-01  6.900144e-01  -2.693338e-01 2.307721e-04 8.307794e-04
+  4.640514e-01  6.334222e-01  -1.693708e-01 6.718457e-03 1.422732e-02
+  2.559004e-01  1.272377e-01   1.286627e-01 3.319760e-04 1.086467e-03
+  2.896159e-01  1.125482e-01   1.770677e-01 2.493197e-03 5.983674e-03
+  3.793772e+04  6.284622e+04  -2.490850e+04 1.175610e-05 1.288723e-04
+  3.831524e+04  7.358947e+04  -3.527424e+04 9.824056e-05 3.929623e-04
+  7.043420e-02  4.063581e-03   6.637062e-02 7.723330e-04 1.985999e-03
+  1.057700e-01  3.288783e-03   1.024812e-01 3.087803e-03 6.947556e-03
+  4.932054e-01  7.192847e-01  -2.260793e-01 7.103189e-06 1.278574e-04
+  4.775986e-01  7.343759e-01  -2.567773e-01 1.431915e-05 1.288723e-04
+  5.079451e-01  7.050318e-01  -1.970868e-01 1.600485e-02 3.200970e-02
+  3.191277e-01  1.474867e-01   1.716410e-01 5.619966e-04 1.556298e-03
+  3.315603e-01  9.607284e-02   2.354875e-01 2.229263e-05 1.337558e-04
+  4.876289e+04  9.422654e+04  -4.546366e+04 7.988973e-05 3.595038e-04
+  5.329982e+04  1.270436e+05  -7.374376e+04 4.065763e-04 1.219729e-03
+  1.468200e-01  0.000000e+00   1.468200e-01 4.411373e-03 1.058730e-02
+ -1.148486e-01  0.000000e+00  -1.148486e-01 9.552352e-05 3.820941e-04
+ -4.915072e-03 -2.132102e-01   2.082951e-01 5.545773e-06 3.327464e-05
+ -5.880978e-01  0.000000e+00  -5.880978e-01 5.551842e-07 6.662211e-06
+ -3.460085e-01  0.000000e+00  -3.460085e-01 2.458488e-03 7.375464e-03
+  4.575882e-01  5.369828e-01  -7.939458e-02 2.216021e-03 1.883618e-02
+  4.541772e-01  5.568776e-01  -1.027004e-01 4.947086e-03 2.102511e-02
+  1.921505e-01  1.299830e-01   6.216751e-02 4.619894e-03 2.102511e-02
+  2.450862e-01  1.540109e-01   9.107532e-02 1.562511e-03 1.883618e-02
+     p_BH_all
+ 0.0078794882
+ 0.0184936635
+ 0.0434277559
+ 0.0371224017
+ 0.0062294025
+ 0.0036874601
+ 0.0074219283
+ 0.0280794311
+ 0.0477862584
+ 0.0001606290
+ 0.0001405787
+ 0.0074219283
+ 0.0053462055
+ 0.0312959664
+ 0.0043207655
+ 0.0167987081
+ 0.0217955907
+ 0.0371224017
+ 0.0000421940
+ 0.0062010402
+ 0.0014346675
+ 0.0003076772
+           NA
+ 0.0029428382
+ 0.0045151773
+ 0.0127193459
+ 0.0143428002
+ 0.0434277559
+ 0.0003692133
+ 0.0003076772
+ 0.0001606290
+ 0.0019487419
+ 0.0222001187
+ 0.0026558081
+ 0.0105268335
+ 0.0002233659
+ 0.0009332854
+ 0.0045151773
+ 0.0126850280
+ 0.0001606290
+ 0.0002418345
+ 0.0459007020
+ 0.0037140644
+ 0.0003076772
+ 0.0008673743
+ 0.0029428382
+ 0.0167632191
+ 0.0009332854
+ 0.0001606290
+ 0.0000421940
+ 0.0105268335
+ 0.0099069190
+ 0.0174873731
+ 0.0167987081
+ 0.0074219283
