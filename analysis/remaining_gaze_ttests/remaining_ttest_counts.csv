@@ -1,0 +1,16 @@
+"item","value"
+"recordings trials 1-8",287
+"wrench share equals 0, trials 1-10",247
+"wrench share equals 0, trials 1-8",200
+"first label manual, trials 1-8",47
+"first label screwdriver, trials 1-8",5
+"first label grinder, trials 1-8",82
+"first label wrench, trials 1-8",1
+"last label manual, trials 1-8",59
+"last label screwdriver, trials 1-8",32
+"last label grinder, trials 1-8",68
+"last label wrench, trials 1-8",4
+"manual share above 0, trials 9-10",20
+"recordings trials 9-10",71
+"people with trial 7 and trial 9",36
+"people with trial 8 and trial 10",35
